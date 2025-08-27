@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="https:/www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" href="styles.css">
+<ul>
+<li><a class="active" href="/hm">Home</a></li>
+<li><a href="/">Login</a></li>
+<li><a href="/reg">Register</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+
+<br><br><br>
+
+</head>
+<body>
+   <div align="center">
+   <div th:text="${msg}"></div></div>
+   <form th:action="@{/loginform}" th:object="${login}" method="Post">
+   <table border="0" cellpadding="10"  >
+   <tr>
+   <td>UserName</td>
+   <td><input type="text" th:field="*{username}"/></td>
+   <td><div th:errors="*{username}"></div></td>
+   </tr>
+   <tr>
+   <td>Password</td>
+   <td><input type="password" th:field="*{password}"/></td>
+   <td><div th:errors="*{password}"></div></td>
+   </tr>
+   <tr>
+   <td><input type="submit" value="login" style="width: 60%;"><td>
+   </tr>
+   </table>
+   </form>
+   
+
+   Are you new user?<a href="/reg"> Register</a>
+</body>
+</html>

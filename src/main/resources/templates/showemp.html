@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8"/>
+<title>Employee Manager</title>
+<link rel="stylesheet" href="styles.css">
+<ul>
+  <li><a class="active" href="/hm">Home</a></li>
+  <li><a href="/">Login</a></li>
+  <li><a href="/reg">Register</a></li>
+  <li><a href="#about">About</a></li>
+</ul>
+</head>
+<body>
+<div align="center">
+    <h1>Employee List</h1>
+    <a href="/new">Create New Employee</a>
+    <br/><br/>
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Empoyee ID</th>
+                <th>EmpName</th>
+                <th>EmpAge</th>
+                <th>Phone</th>
+                <th>EmpSalary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="emp : ${empRecs}">
+                <td th:text="${emp.eid}"></td>
+                <td th:text="${emp.empname}"></td>
+                <td th:text="${emp.age}"></td>
+                <td th:text="${emp.phone}"></td>
+                <td th:text="${emp.salary}"></td>
+                <td>
+					
+                    <a th:href="@{'/edit/'+ ${emp.eid}}">Edit</a>
+                    &nbsp;&nbsp;&nbsp;
+                    <a th:href="@{'/delete/' + ${emp.eid}}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>   
+</body>
+</html>

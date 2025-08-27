@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="https:/www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" href="styles.css">
+<ul>
+<li><a class="active" href="/hm">Home</a></li>
+<li><a href="/">Login</a></li>
+<li><a href="/reg">Register</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+
+<br><br><br>
+
+</head>
+<body>
+<div align="center">
+   <div th:text="${msg}"></div></div>
+   <form th:action="@{/register}" th:object="${user}" method="Post">
+   <table border="0" cellpadding="10"  >
+   <tr>
+   <td>UserName</td>
+   <td><input type="text" th:field="*{uname}"/></td>
+   <td><div th:errors="*{uname}"></div></td>
+   </tr>
+   <tr>
+   <td>Password</td>
+   <td><input type="password" th:field="*{pwd}"/></td>
+   <td><div th:errors="*{pwd}"></div></td>
+   </tr>
+   <tr>
+   <td>Email</td>
+   <td><input type="email" th:field="*{email}"/></td>
+   <td><div th:errors="*{email}"></div></td>
+   </tr>
+   <tr>
+   <td>Phone No</td>
+   <td><input type="number" th:field="*{phone}"/></td>
+   <td><div th:errors="*{phone}"></div></td>
+   </tr>
+  <tr>
+   <td>Age</td>
+   <td><input type="number" th:field="*{age}"/></td>
+   <td><div th:errors="*{age}"></div></td>
+   </tr>
+   <tr>
+   <td><input type="submit" value="Register"></td>
+   </tr>
+   </table>
+   </form>
+
+</body>
+</html>
